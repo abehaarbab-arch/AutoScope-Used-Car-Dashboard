@@ -33,8 +33,6 @@ def apply_filters(df):
         st.session_state["model_search"] = ""
 
     st.sidebar.title("Dashboard Filters")
-
-    # 1. Production Year
     
     # 1. Production Year
     if not years.empty and years.min() < years.max():
