@@ -59,10 +59,7 @@ def render_charts(df):
             else:
                 st.info("No fuel type data available.")
             
-            )
-            ax.set_ylabel("")
-            st.pyplot(fig)
-            plt.close(fig)
+           
 
     # 2. Histogram
     if price:
