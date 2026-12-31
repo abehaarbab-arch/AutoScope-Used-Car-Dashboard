@@ -63,11 +63,17 @@ def apply_filters(df):
         ]
 
     # 3. Price Range
+       # 3. Price Range
     if not all_prices.empty and all_prices.min() < all_prices.max():
+
         price_range = st.sidebar.slider(
             "Price Range",
-            float(all_prices.min()),
-            float(all_prices.max()),
+            min_value=float(all_prices.min()),
+            max_value=float(all_prices.max()),
+            value=(
+                float(all_prices.min()),
+                float(all_prices.max())
+            ),
             key="price_range"
         )
 
@@ -81,7 +87,7 @@ def apply_filters(df):
         filtered = filtered[
             numeric_prices.between(price_range[0], price_range[1])
         ]
-
+      
     # 4. Fuel Type
     selected_fuels = st.sidebar.multiselect(
         "Fuel Type",
