@@ -35,19 +35,23 @@ def apply_filters(df):
     st.sidebar.title("Dashboard Filters")
 
     # 1. Production Year
+    
+    # 1. Production Year
     if not years.empty and years.min() < years.max():
+
         year_range = st.sidebar.slider(
             "Production Year",
-            int(years.min()),
-            int(years.max()),
+            min_value=int(years.min()),
+            max_value=int(years.max()),
+            value=(int(years.min()), int(years.max())),
             key="year_range"
         )
 
         filtered = filtered[
-            pd.to_numeric(filtered["Prod. year"], errors="coerce")
-            .between(year_range[0], year_range[1])
+            pd.to_numeric(
+                filtered["Prod. year"], errors="coerce"
+            ).between(year_range[0], year_range[1])
         ]
-
     # 2. Manufacturer
     selected_manufacturer = st.sidebar.selectbox(
         "Manufacturer",
