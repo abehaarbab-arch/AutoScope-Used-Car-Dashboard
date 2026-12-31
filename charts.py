@@ -45,9 +45,20 @@ def render_charts(df):
         c1, c2 = st.columns(2)
         with c1:
             st.subheader("1. Cars by Fuel Type")
-            fig, ax = plt.subplots()
-            data[fuel].value_counts().head(8).plot.pie(
-                autopct="%1.1f%%", ax=ax
+
+            fuel_counts = data[fuel].dropna().value_counts()
+
+            if not fuel_counts.empty:
+                fig, ax = plt.subplots()
+                fuel_counts.head(8).plot.pie(
+                    autopct="%1.1f%%", ax=ax
+                )
+                ax.set_ylabel("")
+                st.pyplot(fig)
+                plt.close(fig)
+            else:
+                st.info("No fuel type data available.")
+            
             )
             ax.set_ylabel("")
             st.pyplot(fig)
