@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 
@@ -6,28 +7,39 @@ def apply_filters(df):
 
     filtered = df.copy()
 
+    years = pd.to_numeric(df["Prod. year"], errors="coerce").dropna()
+
+    all_prices = pd.to_numeric(
+        df["Price"].astype(str).str.replace(r"[^0-9.]", "", regex=True),
+        errors="coerce"
+    ).dropna()
+
+    manufacturers = sorted(df["Manufacturer"].dropna().unique())
+    fuels = sorted(df["Fuel type"].dropna().unique())
+
     def reset_filters():
-        keys = [
-            "year_range",
-            "manufacturer",
-            "price_range",
-            "fuel_types",
-            "model_search"
-        ]
-        for key in keys:
-            st.session_state.pop(key, None)
+        if not years.empty:
+            st.session_state["year_range"] = (
+                int(years.min()), int(years.max())
+            )
+
+        if not all_prices.empty:
+            st.session_state["price_range"] = (
+                float(all_prices.min()), float(all_prices.max())
+            )
+
+        st.session_state["manufacturer"] = "All"
+        st.session_state["fuel_types"] = fuels.copy()
+        st.session_state["model_search"] = ""
 
     st.sidebar.title("Dashboard Filters")
 
     # 1. Production Year
-    years = pd.to_numeric(df["Prod. year"], errors="coerce").dropna()
-
     if not years.empty and years.min() < years.max():
         year_range = st.sidebar.slider(
             "Production Year",
             int(years.min()),
             int(years.max()),
-            (int(years.min()), int(years.max())),
             key="year_range"
         )
 
@@ -37,8 +49,6 @@ def apply_filters(df):
         ]
 
     # 2. Manufacturer
-    manufacturers = sorted(df["Manufacturer"].dropna().unique())
-
     selected_manufacturer = st.sidebar.selectbox(
         "Manufacturer",
         ["All"] + manufacturers,
@@ -51,18 +61,11 @@ def apply_filters(df):
         ]
 
     # 3. Price Range
-    all_prices = pd.to_numeric(
-        df["Price"].astype(str).str.replace(r"[^0-9.]", "", regex=True),
-        errors="coerce"
-    ).dropna()
-
     if not all_prices.empty and all_prices.min() < all_prices.max():
-
         price_range = st.sidebar.slider(
             "Price Range",
             float(all_prices.min()),
             float(all_prices.max()),
-            (float(all_prices.min()), float(all_prices.max())),
             key="price_range"
         )
 
@@ -78,12 +81,9 @@ def apply_filters(df):
         ]
 
     # 4. Fuel Type
-    fuels = sorted(df["Fuel type"].dropna().unique())
-
     selected_fuels = st.sidebar.multiselect(
         "Fuel Type",
         fuels,
-        default=fuels,
         key="fuel_types"
     )
 
