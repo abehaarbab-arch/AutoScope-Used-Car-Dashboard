@@ -32,7 +32,7 @@ div[data-testid="stMetric"] {
 """, unsafe_allow_html=True)
 
 # Load dataset
-df = pd.read_csv("data/train_v20240109.csv")
+df = pd.read_csv("train_v20240109.csv")
 # Data Cleaning
 df = df.drop_duplicates()
 
