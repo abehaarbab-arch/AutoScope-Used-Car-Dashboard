@@ -18,7 +18,6 @@ def numeric_data(series):
         series.astype(str).str.replace(r'[^0-9.]', '', regex=True),
         errors='coerce'
     )
-
 def render_charts(df):
 
     price = find_column(df, "price")
