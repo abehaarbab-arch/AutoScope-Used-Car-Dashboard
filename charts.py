@@ -40,7 +40,7 @@ def render_charts(df):
 
     st.header("📊 Market Analysis")
 
-    # 1. Pie Chart
+      # 1. Pie Chart
     if fuel:
         c1, c2 = st.columns(2)
         with c1:
@@ -58,7 +58,6 @@ def render_charts(df):
                 plt.close(fig)
             else:
                 st.info("No fuel type data available.")
-            
            
 
     # 2. Histogram
